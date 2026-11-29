@@ -26,11 +26,11 @@ classifiers = [
 dependencies = [
   "Z0Z_tools>=4.0.0",
   "hunterMakesPy>=0.10.0",
-  "numpy",
-  "resampy",
-  "scipy",
+  "numpy>=2.0",
+  "resampy>=0.4.3",
+  "scipy>=1.15",
   "soundfile>=0.14.0",
-  "tqdm",
+  "tqdm>=4.66",
   "typing-extensions>=4.0.0",
 ]
 optional-dependencies = { torch = ["torch"] }
@@ -281,3 +281,6 @@ truthiness-test-of-none-union = "warn"  # Might annoy you: flags `if value:` on 
 [tool.updateCitation]
 filenameCitationDOTcff = "CITATION.cff"
 pathFilenameCitationSSOT = "citations/CITATION.cff"
+
+[tool.wheelTest]
+modulesOptional = { "hunterHearsPy.windowingFunctionsTensor" = "torch" }
