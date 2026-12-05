@@ -9,16 +9,16 @@ contact:
 - given-names: Hunter
   family-names: Hogan
   email: HunterHogan@pm.me
-date-released: '2026-11-09'
+date-released: '2026-12-05'
 identifiers:
 - type: url
-  value: https://github.com/hunterhogan/hunterHearsPy/releases/tag/1.4.1
-  description: The URL for hunterHearsPy 1.4.1.
+  value: https://github.com/hunterhogan/hunterHearsPy/releases/tag/1.4.2
+  description: The URL for hunterHearsPy 1.4.2.
 license: CC-BY-NC-4.0
 message: Cite this software with the metadata in this file.
 repository: https://github.com/hunterhogan/hunterHearsPy.git
-repository-artifact: https://pypi.org/project/hunterhearspy/1.4.1/
-repository-code: https://github.com/hunterhogan/hunterHearsPy/releases/tag/1.4.1
+repository-artifact: https://pypi.org/project/hunterhearspy/1.4.2/
+repository-code: https://github.com/hunterhogan/hunterHearsPy/releases/tag/1.4.2
 title: hunterHearsPy
 url: https://github.com/hunterhogan/hunterHearsPy
-version: 1.4.1
+version: 1.4.2
