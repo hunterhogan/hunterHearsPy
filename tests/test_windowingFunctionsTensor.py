@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from hunterHearsPy import cosineWingsTensor, equalPowerTensor, halfsineTensor, tukeyTensor
+from numpy.testing import assert_array_max_ulp
 from tests import assert_allclose, messageTestFailure
 from typing import TYPE_CHECKING
 import pytest
@@ -22,7 +23,11 @@ def test_cosineWingsTensor(lengthSupport: int, ratioTaper: float, device: Device
 
 	assert actual.device == expectedDevice, messageTestFailure(actual.device, expectedDevice, function, lengthSupport, ratioTaper=ratioTaper, device=device, dtype=dtype)
 	assert actual.dtype == expectedDtype, messageTestFailure(actual.dtype, expectedDtype, function, lengthSupport, ratioTaper=ratioTaper, device=device, dtype=dtype)
-	assert_allclose(actual.cpu().numpy(), expected, rtol, atol, function, lengthSupport, ratioTaper=ratioTaper, device=device, dtype=dtype)
+	if dtype == torch.float16:
+		# Rounding to float16 directly or through float32 can differ by one representable value.
+		assert_array_max_ulp(actual.cpu().numpy(), expected, maxulp=1)
+	else:
+		assert_allclose(actual.cpu().numpy(), expected, rtol, atol, function, lengthSupport, ratioTaper=ratioTaper, device=device, dtype=dtype)
 
 @pytest.mark.parametrize('lengthSupport', [pytest.param(31212012)])
 @pytest.mark.parametrize('ratioTaper', [pytest.param(-2**32, id='ratioTaperBelowMinimum'), pytest.param(1.0000000001, id='ratioTaperAboveMaximum')])
