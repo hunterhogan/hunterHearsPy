@@ -4,7 +4,7 @@
 # ty:ignore[invalid-assignment]
 from __future__ import annotations
 
-from humpy_cytoolz.dicttoolz import keyfilter, merge
+from humpyToolz.dicttoolz import filterKey, merge
 from hunterHearsPy import amplitudeIntegerToFloating, getAxis, setting
 from hunterHearsPy.dataBaskets import ParametersShortTimeFFT
 from numpy import complexfloating, floating, integer
@@ -56,7 +56,7 @@ def stft(
 
 	#============== Initialize ==========================================================
 
-	parametersShortTimeFFT = ParametersShortTimeFFT(**keyfilter(dataclasses.asdict(setting.ShortTimeFFT).keys().__contains__, merge(dataclasses.asdict(setting.ShortTimeFFT), keywordArguments)))
+	parametersShortTimeFFT = ParametersShortTimeFFT(**filterKey(dataclasses.asdict(setting.ShortTimeFFT).keys().__contains__, merge(dataclasses.asdict(setting.ShortTimeFFT), keywordArguments)))
 	padding: _PadType = keywordArguments.get('padding', setting.padding)
 
 	workhorseSTFT: ShortTimeFFT = ShortTimeFFT(**parametersShortTimeFFT.e733T)

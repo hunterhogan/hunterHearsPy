@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from hashlib import blake2b
-from humpy_cytoolz.dicttoolz import keyfilter, merge
+from humpyToolz.dicttoolz import filterKey, merge
 from hunterHearsPy import loadWaveforms, readAudioFile
 from hunterMakesPy.dataStructures import stringItUp
 from more_itertools import one
@@ -49,7 +49,7 @@ def expected(request: FixtureRequest) -> 形ndarray:
 	filenameStem: str = '__'.join((
 		str(request.function.__name__).removeprefix('test_')
 		, *(f'{keyAndValue[0]}~{"".join(stringItUp(keyAndValue[1]) or ["None"])}'
-			for keyAndValue in keyfilter(request_nodeParameters.keys().__contains__, merge(inspect.signature(request.function).parameters, request_nodeParameters)).items()
+			for keyAndValue in filterKey(request_nodeParameters.keys().__contains__, merge(inspect.signature(request.function).parameters, request_nodeParameters)).items()
 	)))
 	if 251 < len(filenameStem):
 		filenameStem = f'{str(request.function.__name__).removeprefix("test_")}__blake2b~{blake2b(filenameStem.encode(), digest_size=16).hexdigest()}'
