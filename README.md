@@ -95,7 +95,7 @@ I don't know a good way to implement user-configurable universal settings. There
 - scipy
 - hunterMakesPy
 - tqdm (for status messages)
-- cytoolz via the [Z0Z_tools](https://github.com/hunterhogan/Z0Z_tools) package (until it finds a forever home)
+- [humpyToolz](https://github.com/hunterhogan/humpyToolz) (a typed fork of cytoolz)
 - more_itertools
 - `astToolKit`
 - `pytest`
