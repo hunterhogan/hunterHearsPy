@@ -3,6 +3,13 @@
 
 A comprehensive collection of Python utilities for audio processing.
 
+<!-- === DO_NOT_EDIT: path-sync badges === -->
+[![PyPI version](https://img.shields.io/pypi/v/hunterHearsPy)](https://pypi.org/project/hunterHearsPy/)
+[![Python requirement](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fhunterhogan%2FhunterHearsPy%2Fmain%2Fpyproject.toml&logo=python)](https://github.com/hunterhogan/hunterHearsPy/blob/main/pyproject.toml)
+[![PyPI development status](https://img.shields.io/pypi/status/hunterHearsPy)](https://pypi.org/project/hunterHearsPy/)
+[![PyPI typing classification](https://img.shields.io/pypi/types/hunterHearsPy)](https://pypi.org/project/hunterHearsPy/)
+<!-- === OK_EDIT: path-sync badges === -->
+
 ## Audio Processing Made Simple
 
 ### Load and Save Audio Files
