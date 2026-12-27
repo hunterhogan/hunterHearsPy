@@ -14,7 +14,7 @@ A comprehensive collection of Python utilities for audio processing.
 
 ### Load and Save Audio Files
 
-Read audio files with automatic stereo conversion and sample rate control:
+Read audio files with sample rate control:
 
 ```python
 from hunterHearsPy import readAudioFile, writeWAV
@@ -22,7 +22,7 @@ from hunterHearsPy import readAudioFile, writeWAV
 # Load audio with sample rate conversion
 waveform = readAudioFile('input.wav', sampleRate=44100)
 
-# Save in WAV format (always 32-bit float)
+# Save in WAV format (32-bit float by default)
 writeWAV('output.wav', waveform)
 ```
 
@@ -34,7 +34,7 @@ Load and process batches of audio files:
 from hunterHearsPy import loadWaveforms
 
 # Load multiple files with consistent formatting
-array_waveforms = loadWaveforms(['file1.wav', 'file2.wav', 'file3.wav'])
+array_waveforms = loadWaveforms(['file1.wav', 'file2.wav', 'file3.wav']).array
 
 # The result is a unified array with shape (channels, samples, file_count)
 ```
@@ -50,7 +50,7 @@ from hunterHearsPy import stft, halfsine
 spectrogram = stft(waveform, windowingFunction=halfsine(1024))
 
 # Convert back to a waveform
-reconstructed = stft(spectrogram, inverse=True, lengthWaveform=original_length)
+reconstructed = stft(spectrogram, lengthWaveform=original_length, windowingFunction=halfsine(1024))
 ```
 
 ### Process Audio in the Frequency Domain
@@ -61,7 +61,7 @@ Create functions that operate on spectrograms:
 from hunterHearsPy import waveformSpectrogramWaveform
 
 def boost_low_frequencies(spectrogram):
-    # Boost frequencies below 500 Hz
+    # Boost frequencies below about 200 Hz
     spectrogram[:, :10, :] *= 2.0
     return spectrogram
 
@@ -104,7 +104,7 @@ I don't know a good way to implement user-configurable universal settings. There
 - tqdm (for status messages)
 - [humpyToolz](https://github.com/hunterhogan/humpyToolz) (a typed fork of cytoolz)
 - more_itertools
-- `astToolKit`
+- `astToolkit`
 - `pytest`
 
 ### Probably won't need
