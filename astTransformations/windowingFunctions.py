@@ -103,7 +103,7 @@ def make_windowingFunctionsTensor() -> None:
 	docstringModule = Make.Expr(Make.Constant("""Create PyTorch tensor windowing functions."""))
 	astModule = Make.Module(body=[docstringModule, *listImports, *listBody])
 
-	write_astModule(astModule, pathFilenameDestination, identifierPackage=settingsPackage.identifierPackage)
+	write_astModule(astModule, pathFilenameDestination)
 
 if __name__ == '__main__':
 	make_windowingFunctionsTensor()
