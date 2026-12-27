@@ -4,21 +4,21 @@ authors:
     family-names: Hogan
     email: HunterHogan@pm.me
 cff-version: 1.2.0
-commit: 178538759378a348466024c983ec0e4dc7fbd0a4
+commit: 5db4521106d5fa2484c4643da134d1fe814a6d5d
 contact:
   - given-names: Hunter
     family-names: Hogan
     email: HunterHogan@pm.me
-date-released: '2026-12-05'
+date-released: '2026-12-27'
 identifiers:
   - type: url
-    value: https://github.com/hunterhogan/hunterHearsPy/releases/tag/1.4.2
-    description: The URL for hunterHearsPy 1.4.2.
+    value: https://github.com/hunterhogan/hunterHearsPy/releases/tag/1.4.3
+    description: The URL for hunterHearsPy 1.4.3.
 license: CC-BY-NC-4.0
 message: Cite this software with the metadata in this file.
 repository: https://github.com/hunterhogan/hunterHearsPy.git
-repository-artifact: https://pypi.org/project/hunterhearspy/1.4.2/
-repository-code: https://github.com/hunterhogan/hunterHearsPy/releases/tag/1.4.2
+repository-artifact: https://pypi.org/project/hunterhearspy/1.4.3/
+repository-code: https://github.com/hunterhogan/hunterHearsPy/releases/tag/1.4.3
 title: hunterHearsPy
 url: https://github.com/hunterhogan/hunterHearsPy
-version: 1.4.2
+version: 1.4.3
