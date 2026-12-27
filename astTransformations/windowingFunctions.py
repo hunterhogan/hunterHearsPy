@@ -62,7 +62,7 @@ def make_windowingFunctionsTensor() -> None:
 
 	dictionaryFunctionDef: dict[str, ast.FunctionDef] = makeDictionaryFunctionDef(parseLogicalPath2astModule('.'.join([settingsPackage.identifierPackage, moduleSource])))
 
-	ImaIndent: str = ' ' * 4
+	ImaIndent: str = '\t'
 	ImaReturnsSection: str = f"\n{ImaIndent}Returns"
 	docstringDevice: str = f"{ImaIndent}device : Device = torch.device(device='cpu')\n{ImaIndent}{ImaIndent}PyTorch device for `Tensor`.\n"
 	docstringDtype: str = f"{ImaIndent}dtype : torch.dtype = torch.float32\n{ImaIndent}{ImaIndent}PyTorch data type for `Tensor`.\n"
@@ -73,7 +73,7 @@ def make_windowingFunctionsTensor() -> None:
 
 		docstring: ast.Expr = Make.Expr(Make.Constant(
 			raiseIfNone(ast.get_docstring(astFunctionDef, clean=False), errorMessage="Where's the windowing function docstring?")
-							.replace('\t', ImaIndent).replace(ImaReturnsSection, docstringDevice + docstringDtype + ImaReturnsSection)))
+							.replace(ImaReturnsSection, docstringDevice + docstringDtype + ImaReturnsSection)))
 
 		listImports.append(Make.ImportFrom(settingsPackage.identifierPackage, [Make.alias(callableIdentifier)]))
 
@@ -103,7 +103,7 @@ def make_windowingFunctionsTensor() -> None:
 	docstringModule = Make.Expr(Make.Constant("""Create PyTorch tensor windowing functions."""))
 	astModule = Make.Module(body=[docstringModule, *listImports, *listBody])
 
-	write_astModule(astModule, pathFilenameDestination, identifierPackage=settingsPackage.identifierPackage)
+	write_astModule(astModule, pathFilenameDestination)
 
 if __name__ == '__main__':
 	make_windowingFunctionsTensor()

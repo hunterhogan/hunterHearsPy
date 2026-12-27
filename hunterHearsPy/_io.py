@@ -61,8 +61,8 @@ def spectrogramToWAV(spectrogram: Spectrogram, pathFilename: FileDescriptorOrPat
 	"""Write a complex spectrogram to a WAV file by computing the inverse STFT.
 
 	You can use this function to reconstruct a waveform from a `Spectrogram` [1] and save
-	it directly to a WAV file. `spectrogramToWAV` calls `stft` with `inverse=True` to
-	obtain the reconstructed `Waveform` [2], then passes it to `writeWAV`.
+	it directly to a WAV file. `spectrogramToWAV` calls `stft`, which computes the inverse STFT of
+	`spectrogram`, to obtain the reconstructed `Waveform` [2], then passes it to `writeWAV`.
 
 	Parameters
 	----------
@@ -73,11 +73,15 @@ def spectrogramToWAV(spectrogram: Spectrogram, pathFilename: FileDescriptorOrPat
 	lengthWaveform : int
 		Number of samples in the output waveform. The inverse STFT cannot recover the
 		original length from the spectrogram alone, so `lengthWaveform` is required.
-	sampleRate : float | None = None
-		Sample rate for the output WAV file in Hz. Defaults to `44100` when `None`.
-	**parametersSTFT : Any
-		Keyword parameters forwarded to `stft`, such as `lengthWindowingFunction` and
-		`lengthHop`.
+	**parametersSTFT : Unpack[Parameters_stft]
+		Keyword parameters forwarded to `stft`, such as `windowingFunction` and `lengthHop`. Use the
+		values that made `spectrogram`.
+
+	Other Parameters
+	----------------
+	sampleRate : float = setting.sampleRate
+		Sample rate of the output WAV file in Hz. `sampleRate` is one of the keyword parameters
+		forwarded to `stft`.
 
 	File Overwrite and Format
 	-------------------------
@@ -90,8 +94,8 @@ def spectrogramToWAV(spectrogram: Spectrogram, pathFilename: FileDescriptorOrPat
 def writeWAV(pathFilename: FileDescriptorOrPath, waveform: Waveform, sampleRate: float | None = None, subtype: str | None = None) -> FileDescriptorOrPath:
 	"""Write a waveform array to a WAV file.
 
-	You can use this function to save a `Waveform` [1] or any compatible NumPy array to a 32-bit float
-	WAV file. `writeWAV` creates any missing parent directories before writing using
+	You can use this function to save a `Waveform` [1] or any compatible NumPy array to a WAV
+	file. `writeWAV` creates any missing parent directories before writing using
 	`makeDirectorySafely` from `hunterMakesPy` [2].
 
 	Parameters
@@ -102,6 +106,9 @@ def writeWAV(pathFilename: FileDescriptorOrPath, waveform: Waveform, sampleRate:
 		Audio data shaped `(channels, samples)` or `(samples,)`.
 	sampleRate : float | None = None
 		Sample rate of `waveform` in Hz. Defaults to `setting.sampleRate`, which is probably 44100, when `None`.
+	subtype : str = setting.subtype
+		Format of each audio sample in the WAV file, such as `'FLOAT'` for 32-bit float or
+		`'PCM_16'` for 16-bit integer. The function `soundfile.available_subtypes` lists the formats.
 
 	Returns
 	-------
@@ -111,8 +118,9 @@ def writeWAV(pathFilename: FileDescriptorOrPath, waveform: Waveform, sampleRate:
 
 	File Overwrite and Format
 	-------------------------
-	`writeWAV` overwrites any existing file at `pathFilename` without prompting. All files are written
-	as 32-bit float WAV using `soundfile.write` [3].
+	`writeWAV` overwrites any existing file at `pathFilename` without prompting. `writeWAV` writes
+	each file as WAV using `soundfile.write` [3], and `subtype` selects the format of the audio
+	samples.
 
 	References
 	----------
