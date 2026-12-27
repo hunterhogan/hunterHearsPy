@@ -131,7 +131,7 @@ def halfsine(lengthSupport: int) -> WindowingFunction:
 	References
 	----------
 	[1] Short-Time Fourier Transform and Its Inverse.
-	https://eeweb.engineering.nyu.edu/iselesni/EL713/STFT/stft_inverse.pdf
+		https://eeweb.engineering.nyu.edu/iselesni/EL713/STFT/stft_inverse.pdf
 	"""
 	return sin(pi * (numpy.arange(lengthSupport) + 0.5) / lengthSupport, dtype=numpy.float64)
 

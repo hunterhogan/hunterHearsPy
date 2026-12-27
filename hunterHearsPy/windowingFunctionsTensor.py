@@ -105,8 +105,8 @@ def halfsineTensor(lengthSupport: int, device: Device | None = None, dtype: torc
 
 	References
 	----------
-	[1] Short-Time Fourier Transform and Its
-	Inverse. https://eeweb.engineering.nyu.edu/iselesni/EL713/STFT/stft_inverse.pdf
+	[1] Short-Time Fourier Transform and Its Inverse.
+		https://eeweb.engineering.nyu.edu/iselesni/EL713/STFT/stft_inverse.pdf
 	"""
 	return _convertToTensor(lengthSupport, callableTarget=halfsine, device=device, dtype=dtype)
 
